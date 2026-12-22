@@ -178,6 +178,8 @@ canvas {
 
 /* --- Three.js VR Button Override --- */
 #VRButton {
+  width: auto !important;
+  white-space: nowrap;
   position: absolute !important;
   bottom: 20px !important;
   left: 50% !important;
