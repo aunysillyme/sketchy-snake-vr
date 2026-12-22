@@ -3,6 +3,8 @@
  * Spatial Sketchbook Arcade for Meta Quest, Apple Vision Pro, and Browser
  */
 
+import { readDirection, pulseOnBite } from './xr-input.mjs';
+
 (function () {
   'use strict';
 
@@ -23,9 +25,6 @@
   let isPlaying = true;
   let moveTimer = 0;
   let floatingDoodles = [];
-
-  // VR Controllers
-  let controller1, controller2;
 
   // --- Audio Synthesizer ---
   let audioCtx = null;
@@ -149,11 +148,12 @@
     renderer.xr.enabled = true;
     document.body.appendChild(renderer.domElement);
 
-    // Mount VR Button if available
-    if (THREE.VRButton) {
-      const vrBtn = THREE.VRButton.createButton(renderer);
-      document.getElementById('vr-button-mount').appendChild(vrBtn);
-    }
+    // Keep desktop play available if the optional WebXR module fails to load.
+    import('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/webxr/VRButton.js')
+      .then(({ VRButton }) => {
+        document.getElementById('vr-button-mount').appendChild(VRButton.createButton(renderer));
+      })
+      .catch(error => console.error('Could not load the WebXR button', error));
 
     // Orbit Controls for mouse/touch
     if (THREE.OrbitControls) {
@@ -328,6 +328,11 @@
     const delta = clock.getDelta();
 
     if (isPlaying) {
+      const session = renderer.xr.getSession();
+      if (session) {
+        const turn = readDirection(session.inputSources, snakeDir);
+        if (turn) nextDir.copy(turn);
+      }
       moveTimer += delta;
       if (moveTimer >= STEP_TIME) {
         moveTimer = 0;
@@ -361,6 +366,7 @@
           }
           document.getElementById('score-display').textContent = score.toString();
           playBiteSound();
+          if (session) pulseOnBite(session.inputSources);
 
           const newSeg = createSnakeSegment(false);
           const tailPos = snake[snake.length - 1].pos.clone();
