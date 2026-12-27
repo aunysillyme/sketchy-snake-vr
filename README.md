@@ -64,3 +64,21 @@ Licensed under the [MIT License](LICENSE).
   <em>“progress not perfection · duality is architecture 🧡”</em><br>
   <strong>Built with 🧡 by <a href="https://github.com/aunysillyme">Auny</a> (@AunySillyMe)</strong>
 </p>
+
+## Common questions
+
+### Which VR headsets work with Sketchy Snake VR?
+
+Sketchy Snake VR is built on WebXR and Three.js, so it runs directly in the browser on Meta Quest (Quest 2, Quest 3, Quest Pro), Apple Vision Pro (visionOS Safari), and standard desktop browsers with no app store install.
+
+### How do I launch VR mode on Meta Quest or Apple Vision Pro?
+
+Open [aunysillyme.github.io/sketchy-snake-vr](https://aunysillyme.github.io/sketchy-snake-vr/) in your headset browser and select the Enter VR button to play inside the 3D sketchbook arena.
+
+### Can I play Sketchy Snake VR without a VR headset?
+
+Yes. You can play directly on a desktop or laptop browser using keyboard controls and mouse orbit, or play the 2D multiplayer edition at [Sketchy Snake](https://github.com/aunysillyme/sketchy-snake).
+
+### What stack is Sketchy Snake VR built with?
+
+It uses Three.js, the WebXR Device API, JavaScript, and Web Audio for spatial sketchbook gameplay under the MIT license.
