@@ -1,0 +1,11 @@
+# Sketchy Snake VR
+
+> 3D spatial sketchbook snake game in WebXR built with Three.js for Meta Quest, Apple Vision Pro, and desktop web browsers.
+
+Live WebXR game: https://aunysillyme.github.io/sketchy-snake-vr/
+
+## Overview
+
+- [README](https://github.com/aunysillyme/sketchy-snake-vr/blob/main/README.md): Play links, WebXR features, controls, local development, and common questions.
+- [2D Edition](https://github.com/aunysillyme/sketchy-snake): Hand-drawn 2D HTML5 multiplayer snake game and PWA.
+- [License](https://github.com/aunysillyme/sketchy-snake-vr/blob/main/LICENSE): MIT license.
